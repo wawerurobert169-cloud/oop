@@ -1,0 +1,37 @@
+//  Bank Account System (constructor and destructor)
+#include <iostream>
+#include <string>
+using namespace std;
+
+class BankAccount {
+private:
+    string holderName;
+    string accountNumber;
+    double balance;
+
+public:
+    // Constructor initializes all data members
+    BankAccount(string name, string accNo, double bal) {
+        holderName = name;
+        accountNumber = accNo;
+        balance = bal;
+        cout << "Account successfully created" << endl;
+    }
+
+    void displayAccount() {
+        cout << "\nAccount holder: " << holderName << endl;
+        cout << "Account number: " << accountNumber << endl;
+        cout << "Balance       : " << balance << endl;
+    }
+
+    // Destructor
+    ~BankAccount() {
+        cout << "Account closed successfully" << endl;
+    }
+};
+
+int main() {
+    BankAccount acc("Jane Wanjiru", "ACC001234", 25000.50);
+    acc.displayAccount();
+    return 0;
+}

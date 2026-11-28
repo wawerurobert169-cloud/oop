@@ -1,0 +1,33 @@
+//  Employee Bonus System (for loop)
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    const int N = 5;
+    string name[N];
+    double basic[N], bonus[N], total[N];
+
+    // Input details for 5 employees
+    for (int i = 0; i < N; i++) {
+        cout << "\nEmployee " << i + 1 << endl;
+        cout << "Enter name: ";
+        getline(cin >> ws, name[i]);   // ws skips leftover newline
+        cout << "Enter basic salary: ";
+        cin >> basic[i];
+
+        bonus[i] = 0.05 * basic[i];        // Bonus = 5% of basic
+        total[i] = basic[i] + bonus[i];    // Total = Basic + Bonus
+    }
+
+    // Report
+    cout << fixed << setprecision(2);
+    cout << "\n=========== BONUS REPORT ===========\n";
+    cout << left << setw(15) << "Name" << setw(14) << "Basic" << setw(12) << "Bonus" << "Total\n";
+    for (int i = 0; i < N; i++) {
+        cout << left << setw(15) << name[i] << setw(14) << basic[i]
+             << setw(12) << bonus[i] << total[i] << endl;
+    }
+    return 0;
+}

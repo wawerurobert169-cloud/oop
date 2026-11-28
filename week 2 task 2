@@ -1,0 +1,30 @@
+//  Admission Decision (nested if)
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string name;
+    int age;
+    double score;
+
+    cout << "Enter student name: ";
+    getline(cin, name);
+    cout << "Enter age: ";
+    cin >> age;
+    cout << "Enter exam score: ";
+    cin >> score;
+
+    cout << "\nStudent: " << name << endl;
+    cout << "Decision: ";
+    if (age >= 18) {              // first check age
+        if (score >= 50) {        // then check score
+            cout << "Admitted" << endl;
+        } else {
+            cout << "Not Admitted: Low Score" << endl;
+        }
+    } else {
+        cout << "Not Admitted: Underage" << endl;
+    }
+    return 0;
+}

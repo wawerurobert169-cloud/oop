@@ -1,0 +1,39 @@
+//  Shape Area System (abstract class)
+#include <iostream>
+using namespace std;
+
+const double PI = 3.14159265358979;
+
+class Shape {
+public:
+    virtual double calculateArea() = 0;   // pure virtual
+    virtual ~Shape() {}
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+public:
+    Circle(double r) : radius(r) {}
+    double calculateArea() override { return PI * radius * radius; }
+};
+
+class Rectangle : public Shape {
+private:
+    double length, width;
+public:
+    Rectangle(double l, double w) : length(l), width(w) {}
+    double calculateArea() override { return length * width; }
+};
+
+int main() {
+    Shape *s1 = new Circle(5.0);
+    Shape *s2 = new Rectangle(4.0, 6.0);
+
+    cout << "Area of circle (r=5)       : " << s1->calculateArea() << endl;
+    cout << "Area of rectangle (4 x 6)  : " << s2->calculateArea() << endl;
+
+    delete s1;
+    delete s2;
+    return 0;
+}

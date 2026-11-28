@@ -1,0 +1,50 @@
+//  Student Fee Management System
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+public:
+    string name;
+    string admissionNo;
+    double feeBalance;
+
+    void inputStudent() {
+        cout << "Enter student name: ";
+        getline(cin, name);
+        cout << "Enter admission number: ";
+        getline(cin, admissionNo);
+        cout << "Enter fee balance: ";
+        cin >> feeBalance;
+    }
+
+    void makePayment(double amount) {
+        if (amount <= 0)
+            cout << "Invalid payment amount." << endl;
+        else if (amount > feeBalance)
+            cout << "Payment exceeds the fee balance." << endl;
+        else {
+            feeBalance -= amount;
+            cout << "Payment of " << amount << " received." << endl;
+        }
+    }
+
+    void displayStatus() {
+        cout << "\nStudent name    : " << name << endl;
+        cout << "Admission number: " << admissionNo << endl;
+        cout << "Fee balance     : " << feeBalance << endl;
+    }
+};
+
+int main() {
+    Student s;
+    s.inputStudent();
+
+    double payment;
+    cout << "Enter payment amount: ";
+    cin >> payment;
+    s.makePayment(payment);
+
+    s.displayStatus();
+    return 0;
+}

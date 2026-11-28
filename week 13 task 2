@@ -1,0 +1,28 @@
+//  Read student records from a binary file (results.dat)
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+struct Student {
+    char name[50];
+    char regNo[20];
+    double totalMarks;
+};
+
+int main() {
+    ifstream file("results.dat", ios::binary);
+    if (!file) {
+        cout << "Error: could not open results.dat" << endl;
+        return 1;
+    }
+
+    Student s;
+    cout << "Name\t\t\tMarks" << endl;
+    cout << "------------------------------------" << endl;
+    while (file.read(reinterpret_cast<char*>(&s), sizeof(s))) {
+        cout << s.name << "\t\t" << s.totalMarks << endl;
+    }
+
+    file.close();
+    return 0;
+}

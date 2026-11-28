@@ -1,0 +1,24 @@
+//  Store borrowed book titles in a text file (append mode)
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+int main() {
+    string title;
+    cout << "Enter the title of the borrowed book: ";
+    getline(cin, title);
+
+    // ios::app keeps existing records
+    ofstream file("borrowed_books.txt", ios::app);
+    if (!file) {
+        cout << "Error: could not open borrowed_books.txt" << endl;
+        return 1;
+    }
+
+    file << title << endl;
+    file.close();
+
+    cout << "Title successfully stored." << endl;
+    return 0;
+}

@@ -1,0 +1,48 @@
+//  Water Billing System Using Functions
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+const double RATE_PER_UNIT = 50.0;
+
+void getCustomerDetails(string &name, double &units) {
+    cout << "Enter customer name: ";
+    getline(cin, name);
+    cout << "Enter units consumed: ";
+    cin >> units;
+}
+
+double calculateBill(double units) {
+    return units * RATE_PER_UNIT;
+}
+
+// Returns the discount amount: 10% if units > 100
+double applyDiscount(double bill, double units) {
+    if (units > 100)
+        return 0.10 * bill;
+    return 0.0;
+}
+
+void displayBill(const string &name, double units, double bill, double discount) {
+    cout << fixed << setprecision(2);
+    cout << "\n========= WATER BILL =========\n";
+    cout << left << setw(24) << "Customer name:" << name << endl;
+    cout << left << setw(24) << "Units consumed:" << units << endl;
+    cout << left << setw(24) << "Bill before discount:" << bill << endl;
+    cout << left << setw(24) << "Discount:" << discount << endl;
+    cout << "------------------------------\n";
+    cout << left << setw(24) << "Amount payable:" << bill - discount << endl;
+    cout << "==============================\n";
+}
+
+int main() {
+    string name;
+    double units;
+
+    getCustomerDetails(name, units);
+    double bill = calculateBill(units);
+    double discount = applyDiscount(bill, units);
+    displayBill(name, units, bill, discount);
+    return 0;
+}

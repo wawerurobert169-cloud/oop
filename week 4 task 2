@@ -1,0 +1,29 @@
+//  Savings Withdrawal System (while loop)
+#include <iostream>
+using namespace std;
+
+int main() {
+    double balance, amount;
+
+    cout << "Enter account balance: ";
+    cin >> balance;
+
+    // Continue while there is money in the account
+    while (balance > 0) {
+        cout << "Enter withdrawal amount: ";
+        cin >> amount;
+
+        // Stop if the amount is greater than the balance
+        if (amount > balance) {
+            cout << "Insufficient balance. Transaction ended." << endl;
+            break;
+        }
+
+        balance -= amount;
+        cout << "Withdrawal successful. Remaining balance: " << balance << endl;
+    }
+
+    if (balance == 0)
+        cout << "Balance is zero. No more withdrawals possible." << endl;
+    return 0;
+}

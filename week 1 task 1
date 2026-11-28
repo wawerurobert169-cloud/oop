@@ -1,0 +1,36 @@
+//  Mobile Phone Sales Receipt System
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    string customerName, phoneModel;
+    int quantity;
+    double pricePerPhone, totalSales;
+
+    // Capture sale details
+    cout << "Enter customer name: ";
+    getline(cin, customerName);
+    cout << "Enter phone model purchased: ";
+    getline(cin, phoneModel);
+    cout << "Enter quantity bought: ";
+    cin >> quantity;
+    cout << "Enter price per phone: ";
+    cin >> pricePerPhone;
+
+    // Total = Quantity x Price
+    totalSales = quantity * pricePerPhone;
+
+    // Display receipt
+    cout << fixed << setprecision(2);
+    cout << "\n===== SALES RECEIPT =====\n";
+    cout << left << setw(20) << "Customer name:" << customerName << endl;
+    cout << left << setw(20) << "Phone model:" << phoneModel << endl;
+    cout << left << setw(20) << "Quantity:" << quantity << endl;
+    cout << left << setw(20) << "Price per phone:" << pricePerPhone << endl;
+    cout << "-------------------------\n";
+    cout << left << setw(20) << "Total sales:" << totalSales << endl;
+    cout << "=========================\n";
+    return 0;
+}

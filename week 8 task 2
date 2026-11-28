@@ -1,0 +1,35 @@
+//  Hotel Room Booking System (constructor and destructor)
+#include <iostream>
+#include <string>
+using namespace std;
+
+class RoomBooking {
+private:
+    string guestName;
+    int roomNumber;
+    int daysBooked;
+
+public:
+    RoomBooking(string name, int room, int days) {
+        guestName = name;
+        roomNumber = room;
+        daysBooked = days;
+        cout << "Room booking confirmed" << endl;
+    }
+
+    void displayBooking() {
+        cout << "\nGuest name : " << guestName << endl;
+        cout << "Room number: " << roomNumber << endl;
+        cout << "Days booked: " << daysBooked << endl;
+    }
+
+    ~RoomBooking() {
+        cout << "Booking ended, room released" << endl;
+    }
+};
+
+int main() {
+    RoomBooking booking("John Kamau", 204, 3);
+    booking.displayBooking();
+    return 0;
+}

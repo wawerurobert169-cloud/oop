@@ -1,0 +1,42 @@
+//  Employee Data Protection System (encapsulation)
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+class Employee {
+private:
+    string name;
+    int id;
+    double basicSalary;
+
+public:
+    void setEmployeeDetails() {
+        cout << "Enter employee name: ";
+        getline(cin, name);
+        cout << "Enter employee ID: ";
+        cin >> id;
+        cout << "Enter basic salary: ";
+        cin >> basicSalary;
+    }
+
+    // Net Salary = Basic + 0.10 x Basic
+    double calculateSalary() {
+        return basicSalary + 0.10 * basicSalary;
+    }
+
+    void displayEmployeeDetails() {
+        cout << fixed << setprecision(2);
+        cout << "\nEmployee name: " << name << endl;
+        cout << "Employee ID  : " << id << endl;
+        cout << "Basic salary : " << basicSalary << endl;
+        cout << "Net salary   : " << calculateSalary() << endl;
+    }
+};
+
+int main() {
+    Employee e;
+    e.setEmployeeDetails();
+    e.displayEmployeeDetails();
+    return 0;
+}

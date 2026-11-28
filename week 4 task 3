@@ -1,0 +1,27 @@
+//  Password Verification System (do-while loop)
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    const string USERNAME = "admin";
+    const string PASSWORD = "1234";
+    string user, pass;
+    bool granted = false;
+
+    do {
+        cout << "Enter username: ";
+        cin >> user;
+        cout << "Enter password: ";
+        cin >> pass;
+
+        if (user == USERNAME && pass == PASSWORD) {
+            cout << "Access Granted" << endl;
+            granted = true;
+        } else {
+            cout << "Incorrect credentials, try again" << endl;
+        }
+    } while (!granted);
+
+    return 0;
+}

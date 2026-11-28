@@ -1,0 +1,48 @@
+//  Payroll System Using Functions
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+const double RATE_PER_HOUR = 500.0;   // overtime rate per hour
+
+void getEmployeeDetails(string &name, double &basicSalary, double &overtimeHours) {
+    cout << "Enter employee name: ";
+    getline(cin, name);
+    cout << "Enter basic salary: ";
+    cin >> basicSalary;
+    cout << "Enter overtime hours: ";
+    cin >> overtimeHours;
+}
+
+double calculateOvertimePay(double overtimeHours) {
+    return overtimeHours * RATE_PER_HOUR;
+}
+
+double calculateNetSalary(double basicSalary, double overtimePay) {
+    return basicSalary + overtimePay;
+}
+
+void displayPayslip(const string &name, double basic, double hours, double overtimePay, double net) {
+    cout << fixed << setprecision(2);
+    cout << "\n========= PAYSLIP =========\n";
+    cout << left << setw(18) << "Employee name:" << name << endl;
+    cout << left << setw(18) << "Basic salary:" << basic << endl;
+    cout << left << setw(18) << "Overtime hours:" << hours << endl;
+    cout << left << setw(18) << "Rate per hour:" << RATE_PER_HOUR << endl;
+    cout << left << setw(18) << "Overtime pay:" << overtimePay << endl;
+    cout << "---------------------------\n";
+    cout << left << setw(18) << "Net salary:" << net << endl;
+    cout << "===========================\n";
+}
+
+int main() {
+    string name;
+    double basicSalary, overtimeHours;
+
+    getEmployeeDetails(name, basicSalary, overtimeHours);
+    double overtimePay = calculateOvertimePay(overtimeHours);
+    double netSalary = calculateNetSalary(basicSalary, overtimePay);
+    displayPayslip(name, basicSalary, overtimeHours, overtimePay, netSalary);
+    return 0;
+}

@@ -1,0 +1,29 @@
+//  Driving Test Result Evaluation System
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    string studentName;
+    double theoryMarks, practicalMarks, average;
+
+    cout << "Enter student name: ";
+    getline(cin, studentName);
+    cout << "Enter theory test marks: ";
+    cin >> theoryMarks;
+    cout << "Enter practical test marks: ";
+    cin >> practicalMarks;
+
+    // Average = (Theory + Practical) / 2
+    average = (theoryMarks + practicalMarks) / 2;
+
+    cout << fixed << setprecision(2);
+    cout << "\n--- Driving Test Result ---\n";
+    cout << "Student name   : " << studentName << endl;
+    cout << "Theory marks   : " << theoryMarks << endl;
+    cout << "Practical marks: " << practicalMarks << endl;
+    cout << "Average score  : " << average << endl;
+    cout << "Result         : " << (average >= 50 ? "PASSED" : "FAILED") << endl;
+    return 0;
+}

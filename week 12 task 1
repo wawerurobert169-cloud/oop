@@ -1,0 +1,62 @@
+//  Hospital Management System (abstract class)
+#include <iostream>
+#include <string>
+using namespace std;
+
+class MedicalStaff {
+protected:
+    string name;
+    int id;
+
+public:
+    MedicalStaff(string n, int i) : name(n), id(i) {}
+
+    virtual double calculateSalary() = 0;   // pure virtual
+
+    void displayDetails() {                 // non-virtual
+        cout << "Name: " << name << ", ID: " << id << endl;
+    }
+
+    virtual ~MedicalStaff() {}
+};
+
+class Doctor : public MedicalStaff {
+private:
+    double basicSalary, allowance;
+
+public:
+    Doctor(string n, int i, double basic, double allow)
+        : MedicalStaff(n, i), basicSalary(basic), allowance(allow) {}
+
+    double calculateSalary() override {
+        return basicSalary + allowance;
+    }
+};
+
+class Nurse : public MedicalStaff {
+private:
+    double basicSalary, overtimePay;
+
+public:
+    Nurse(string n, int i, double basic, double overtime)
+        : MedicalStaff(n, i), basicSalary(basic), overtimePay(overtime) {}
+
+    double calculateSalary() override {
+        return basicSalary + overtimePay;
+    }
+};
+
+int main() {
+    MedicalStaff *staff1 = new Doctor("Dr. Otieno", 101, 150000, 30000);
+    MedicalStaff *staff2 = new Nurse("Nurse Achieng", 202, 60000, 8000);
+
+    staff1->displayDetails();
+    cout << "Salary: " << staff1->calculateSalary() << endl << endl;
+
+    staff2->displayDetails();
+    cout << "Salary: " << staff2->calculateSalary() << endl;
+
+    delete staff1;
+    delete staff2;
+    return 0;
+}
